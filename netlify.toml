@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # These values are intentionally public (contact addresses and the canonical
+  # site URL). They appear in rendered HTML and documentation, so they must not
+  # fail Netlify's secret scan. RESEND_API_KEY is still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "CONTACT_FROM_EMAIL,CONTACT_TO_EMAIL,NEXT_PUBLIC_SITE_URL"
