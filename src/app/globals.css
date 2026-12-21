@@ -401,6 +401,35 @@ img {
   color: var(--ink-2);
 }
 
+/* Hand-inked icon family accents: one vermilion detail per marked icon. */
+.ink-icon {
+  overflow: visible;
+}
+
+.ink-accent {
+  color: var(--accent);
+}
+
+.ink-accent-fill {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.site-footer .ink-accent,
+.next-project .ink-accent {
+  color: var(--accent-on-ink);
+}
+
+.site-footer .ink-accent-fill,
+.next-project .ink-accent-fill {
+  fill: var(--accent-on-ink);
+  stroke: none;
+}
+
+.site-footer .brand-mark__tick {
+  stroke: var(--accent);
+}
+
 /* ---------- Reveal ---------- */
 .reveal {
   opacity: 0;
@@ -427,15 +456,23 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   width: 36px;
   height: 36px;
+  overflow: hidden;
   border-radius: 8px;
   background: var(--ink);
   color: var(--paper-on-ink);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+}
+
+.brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-mark__tick {
+  stroke: var(--accent-on-ink);
 }
 
 .brand__text {
@@ -3303,7 +3340,6 @@ img {
   .brand__mark {
     width: 32px;
     height: 32px;
-    font-size: 12px;
   }
 
   .brand__text strong {

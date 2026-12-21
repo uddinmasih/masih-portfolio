@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download, Mail, Menu, X } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { BrandMark, CloseIcon, DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, MenuIcon } from "@/components/icons";
 import { navItems, siteConfig, socialLinks } from "@/content/profile";
 
 export function SiteHeader() {
@@ -87,7 +86,7 @@ export function SiteHeader() {
       <div className="container site-header__inner">
         <Link href="/#home" className="brand" aria-label="Masih Uddin — back to top" onClick={() => setMenuOpen(false)}>
           <span className="brand__mark" aria-hidden="true">
-            MU
+            <BrandMark />
           </span>
           <span className="brand__text">
             <strong>Masih Uddin</strong>
@@ -131,7 +130,7 @@ export function SiteHeader() {
             <LinkedinIcon size={17} />
           </a>
           <a className="btn btn--primary btn--small header__resume" href={siteConfig.resumePath} download>
-            <Download size={15} aria-hidden="true" />
+            <DownloadIcon size={15} />
             Resume
           </a>
         </div>
@@ -144,7 +143,7 @@ export function SiteHeader() {
           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          {menuOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
         </button>
       </div>
 
@@ -167,7 +166,7 @@ export function SiteHeader() {
           </nav>
           <div className="mobile-menu__footer">
             <a className="btn btn--primary" href={siteConfig.resumePath} download onClick={() => setMenuOpen(false)}>
-              <Download size={16} aria-hidden="true" />
+              <DownloadIcon size={16} />
               Download Resume
             </a>
             <div className="mobile-menu__socials">
@@ -178,7 +177,7 @@ export function SiteHeader() {
                 <LinkedinIcon size={16} /> LinkedIn
               </a>
               <a href={`mailto:${siteConfig.email}`}>
-                <Mail size={16} /> Email
+                <MailIcon size={16} /> Email
               </a>
             </div>
           </div>

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, Download } from "lucide-react";
-import { GithubIcon, HackerRankIcon, LinkedinIcon } from "@/components/icons";
+import { ArrowDownIcon, DownloadIcon, GithubIcon, HackerRankIcon, LinkedinIcon } from "@/components/icons";
 import { MarginMark } from "@/components/margin-mark";
 import { siteConfig, socialLinks } from "@/content/profile";
 
@@ -54,10 +53,10 @@ export function Hero() {
           <div className="hero__actions">
             <Link href="#projects" className="btn btn--primary btn--lg">
               Explore my work
-              <ArrowDown size={17} aria-hidden="true" />
+              <ArrowDownIcon size={17} />
             </Link>
             <a href={siteConfig.resumePath} download className="btn btn--ghost btn--lg">
-              <Download size={17} aria-hidden="true" />
+              <DownloadIcon size={17} />
               Download resume
             </a>
           </div>

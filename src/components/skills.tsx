@@ -1,17 +1,17 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { BrainCircuit, ChevronRight, Code2, Monitor, Server, Workflow } from "lucide-react";
+import { ChevronRightIcon, CodeIcon, MonitorIcon, NetworkIcon, ServerIcon, WorkflowIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { levelLabels, skillCategories, tools } from "@/content/skills";
 
 const iconMap = {
-  code: Code2,
-  monitor: Monitor,
-  server: Server,
-  brain: BrainCircuit,
-  workflow: Workflow,
+  code: CodeIcon,
+  monitor: MonitorIcon,
+  server: ServerIcon,
+  brain: NetworkIcon,
+  workflow: WorkflowIcon,
 } as const;
 
 export function Skills() {
@@ -84,7 +84,7 @@ export function Skills() {
                       <strong>{category.title}</strong>
                       <small>{category.skills.length} areas</small>
                     </span>
-                    <ChevronRight className="skill-tab__chevron" size={16} aria-hidden="true" />
+                    <ChevronRightIcon className="skill-tab__chevron" size={16} />
                   </button>
                 );
               })}

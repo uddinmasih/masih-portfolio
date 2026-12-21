@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
-  ArrowUpRight,
-  CheckCircle2,
-  ChevronRight,
-  ExternalLink,
-  ShieldCheck,
-} from "lucide-react";
-import { GithubIcon } from "@/components/icons";
+  ArrowLeftIcon,
+  ArrowUpRightIcon,
+  CheckCircleIcon,
+  ChevronRightIcon,
+  ExternalIcon,
+  GithubIcon,
+  ShieldIcon,
+} from "@/components/icons";
 import { ProjectArt } from "@/components/project-art";
 import { getNextProject, getProject, projects } from "@/content/projects";
 
@@ -62,9 +62,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="container">
             <nav aria-label="Breadcrumb" className="breadcrumb">
               <Link href="/">Home</Link>
-              <ChevronRight size={13} aria-hidden="true" />
+              <ChevronRightIcon size={13} />
               <Link href="/#projects">Projects</Link>
-              <ChevronRight size={13} aria-hidden="true" />
+              <ChevronRightIcon size={13} />
               <span aria-current="page">{project.title}</span>
             </nav>
 
@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       className="btn btn--primary"
                     >
                       <GithubIcon size={17} /> View on GitHub
-                      <ArrowUpRight size={15} aria-hidden="true" />
+                      <ArrowUpRightIcon size={15} />
                     </a>
                   ) : null}
                   {project.demoUrl ? (
@@ -98,12 +98,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       rel="noopener noreferrer"
                       className="btn btn--primary"
                     >
-                      <ExternalLink size={16} /> Live demo
+                      <ExternalIcon size={16} /> Live demo
                     </a>
                   ) : null}
                   <Link href="/#contact" className={`btn ${hasPublicLinks ? "btn--ghost" : "btn--primary"}`}>
                     Discuss a similar project
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <ArrowUpRightIcon size={16} />
                   </Link>
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
 
               <Link href="/#projects" className="text-link project-aside__back">
-                <ArrowLeft size={15} aria-hidden="true" /> All projects
+                <ArrowLeftIcon size={15} /> All projects
               </Link>
             </div>
           </aside>
@@ -191,7 +191,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <ul className="project-contributions">
                 {project.contributions.map((item) => (
                   <li key={item}>
-                    <CheckCircle2 size={18} aria-hidden="true" />
+                    <CheckCircleIcon size={18} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -216,7 +216,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <span className="mono-label">04 — Evidence &amp; notes</span>
               <h2 id="project-evidence">A transparent note</h2>
               <div className="project-evidence">
-                <ShieldCheck size={20} aria-hidden="true" />
+                <ShieldIcon size={20} />
                 <p>{project.evidenceNote}</p>
               </div>
             </section>
@@ -230,7 +230,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <h2>{nextProject.title}</h2>
               <p>{nextProject.summary}</p>
               <span className="text-link">
-                View case study <ArrowUpRight size={16} aria-hidden="true" />
+                View case study <ArrowUpRightIcon size={16} />
               </span>
             </div>
             <div className="next-project__art" aria-hidden="true">
@@ -251,7 +251,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <Link href="/#contact" className="btn btn--primary btn--lg">
               Start a conversation
-              <ArrowUpRight size={17} aria-hidden="true" />
+              <ArrowUpRightIcon size={17} />
             </Link>
           </div>
         </section>

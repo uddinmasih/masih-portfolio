@@ -2,19 +2,21 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import {
-  ArrowUpRight,
-  Check,
-  CircleAlert,
-  CheckCircle2,
-  Clock,
-  Copy,
-  LoaderCircle,
-  Lock,
-  Mail,
-  MapPin,
-  Send,
-} from "lucide-react";
-import { GithubIcon, HackerRankIcon, LinkedinIcon } from "@/components/icons";
+  AlertCircleIcon,
+  ArrowUpRightIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  ClockIcon,
+  CopyIcon,
+  GithubIcon,
+  HackerRankIcon,
+  LinkedinIcon,
+  LoaderIcon,
+  LockIcon,
+  MailIcon,
+  MapPinIcon,
+  SendIcon,
+} from "@/components/icons";
 import { MarginMark } from "@/components/margin-mark";
 import { siteConfig, socialLinks } from "@/content/profile";
 import { CONTACT_LIMITS, validateContact, type ContactErrors, type ContactField } from "@/lib/contact";
@@ -166,7 +168,7 @@ export function Contact() {
             <div className="contact__details">
               <div className="contact-method contact-method--email">
                 <span className="contact-method__icon" aria-hidden="true">
-                  <Mail size={19} />
+                  <MailIcon size={19} />
                 </span>
                 <div className="contact-method__body">
                   <span className="mono-label">Email</span>
@@ -178,14 +180,14 @@ export function Contact() {
                   onClick={handleCopyEmail}
                   aria-label={copied ? "Email address copied" : "Copy email address"}
                 >
-                  {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                  {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
                   <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
 
               <div className="contact-method">
                 <span className="contact-method__icon" aria-hidden="true">
-                  <MapPin size={19} />
+                  <MapPinIcon size={19} />
                 </span>
                 <div className="contact-method__body">
                   <span className="mono-label">Location</span>
@@ -195,7 +197,7 @@ export function Contact() {
 
               <div className="contact-method">
                 <span className="contact-method__icon" aria-hidden="true">
-                  <Clock size={19} />
+                  <ClockIcon size={19} />
                 </span>
                 <div className="contact-method__body">
                   <span className="mono-label">Availability</span>
@@ -238,7 +240,7 @@ export function Contact() {
               {status === "success" && sentTo ? (
                 <div className="contact-success" role="status">
                   <span className="contact-success__icon" aria-hidden="true">
-                    <CheckCircle2 size={30} />
+                    <CheckCircleIcon size={30} />
                   </span>
                   <span className="mono-label">Message sent</span>
                   <h3>Thanks, {sentTo.name.split(" ")[0]}</h3>
@@ -265,7 +267,7 @@ export function Contact() {
 
                   {errors.form ? (
                     <div className="form-alert" role="alert">
-                      <CircleAlert size={17} aria-hidden="true" />
+                      <AlertCircleIcon size={17} />
                       <p>{errors.form}</p>
                     </div>
                   ) : null}
@@ -397,19 +399,19 @@ export function Contact() {
                   >
                     {status === "submitting" ? (
                       <>
-                        <LoaderCircle size={18} className="spin" aria-hidden="true" />
+                        <LoaderIcon size={18} className="spin" />
                         Sending message…
                       </>
                     ) : (
                       <>
                         Send message
-                        <Send size={17} aria-hidden="true" />
+                        <SendIcon size={17} />
                       </>
                     )}
                   </button>
 
                   <p className="contact-form__privacy">
-                    <Lock size={13} aria-hidden="true" />
+                    <LockIcon size={13} />
                     Your details are only used to respond to your enquiry. No spam, no sharing, ever.
                   </p>
                 </form>
@@ -419,7 +421,7 @@ export function Contact() {
             <p className="contact__direct">
               Prefer email? Write directly to{" "}
               <a href={`mailto:${siteConfig.email}`} className="inline-link">
-                {siteConfig.email} <ArrowUpRight size={13} aria-hidden="true" />
+                {siteConfig.email} <ArrowUpRightIcon size={13} />
               </a>
             </p>
           </div>

@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { experiences } from "@/content/experience";
@@ -65,7 +65,7 @@ export function Experience() {
 
                     {exp.note ? (
                       <p className="exp-card__note">
-                        <ShieldCheck size={15} aria-hidden="true" />
+                        <ShieldIcon size={15} />
                         {exp.note}
                       </p>
                     ) : null}
@@ -78,7 +78,7 @@ export function Experience() {
 
         <Reveal delay={80}>
           <div className="confidential-note">
-            <ShieldCheck size={18} aria-hidden="true" />
+            <ShieldIcon size={18} />
             <p>
               <strong>A note on confidentiality.</strong> Some AI projects are covered by client or
               project confidentiality. Only my role, scope of contribution, and skills are shared —

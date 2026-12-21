@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, Mail, MapPin } from "lucide-react";
-import { GithubIcon, HackerRankIcon, LinkedinIcon } from "@/components/icons";
+import { ArrowUpIcon, BrandMark, GithubIcon, HackerRankIcon, LinkedinIcon, MailIcon, MapPinIcon } from "@/components/icons";
 import { navItems, siteConfig, socialLinks } from "@/content/profile";
 
 const footerNav = navItems.filter((item) => item.id !== "home");
@@ -15,7 +14,7 @@ export function SiteFooter() {
           <div className="site-footer__brand">
             <Link href="/#home" className="brand" aria-label="Masih Uddin — back to top">
               <span className="brand__mark" aria-hidden="true">
-                MU
+                <BrandMark />
               </span>
               <span className="brand__text">
                 <strong>Masih Uddin</strong>
@@ -24,7 +23,7 @@ export function SiteFooter() {
             </Link>
             <p className="site-footer__tagline">{siteConfig.tagline}</p>
             <p className="site-footer__meta">
-              <MapPin size={14} aria-hidden="true" /> {siteConfig.location}
+              <MapPinIcon size={14} /> {siteConfig.location}
             </p>
           </div>
 
@@ -66,7 +65,7 @@ export function SiteFooter() {
               <ul>
                 <li>
                   <a href={`mailto:${siteConfig.email}`} className="site-footer__email">
-                    <Mail size={15} /> {siteConfig.email}
+                    <MailIcon size={15} /> {siteConfig.email}
                   </a>
                 </li>
                 <li>
@@ -81,7 +80,7 @@ export function SiteFooter() {
           <p>© {year} Masih Uddin. All rights reserved.</p>
           <p className="site-footer__built">Designed &amp; built with Next.js, React &amp; TypeScript</p>
           <Link href="/#home" className="site-footer__top-link">
-            Back to top <ArrowUp size={14} aria-hidden="true" />
+            Back to top <ArrowUpIcon size={14} />
           </Link>
         </div>
       </div>

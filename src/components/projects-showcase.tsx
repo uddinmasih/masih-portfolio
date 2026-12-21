@@ -2,11 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, FolderGit2 } from "lucide-react";
+import { ArrowUpRightIcon, ExternalIcon, FolderIcon, GithubIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ProjectArt } from "@/components/project-art";
-import { GithubIcon } from "@/components/icons";
 import { projectFilters, projects, type ProjectFilter } from "@/content/projects";
 import { socialLinks } from "@/content/profile";
 
@@ -104,7 +103,7 @@ export function ProjectsShowcase() {
                       tabIndex={-1}
                       aria-hidden="true"
                     >
-                      View case study <ArrowUpRight size={16} aria-hidden="true" />
+                      View case study <ArrowUpRightIcon size={16} />
                     </Link>
                     <div className="project-card__ext">
                       {project.githubUrl ? (
@@ -126,7 +125,7 @@ export function ProjectsShowcase() {
                           className="project-card__ext-link"
                           aria-label={`${project.title} live demo (opens in a new tab)`}
                         >
-                          <ExternalLink size={15} />
+                          <ExternalIcon size={15} />
                         </a>
                       ) : null}
                     </div>
@@ -139,11 +138,11 @@ export function ProjectsShowcase() {
 
         <Reveal delay={80}>
           <div className="projects__footnote">
-            <FolderGit2 size={18} aria-hidden="true" />
+            <FolderIcon size={18} />
             <p>
               More public builds are on the way. Follow my progress and open-source experiments on{" "}
               <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="inline-link">
-                GitHub <ArrowUpRight size={13} aria-hidden="true" />
+                GitHub <ArrowUpRightIcon size={13} />
               </a>
               .
             </p>

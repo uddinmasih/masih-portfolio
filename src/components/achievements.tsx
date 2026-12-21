@@ -1,14 +1,15 @@
 import {
-  ArrowUpRight,
-  Award,
-  BadgeCheck,
-  BookOpen,
-  CalendarDays,
-  GraduationCap,
-  MapPin,
-  Trophy,
-} from "lucide-react";
-import { GithubIcon, HackerRankIcon } from "@/components/icons";
+  ArrowUpRightIcon,
+  AwardIcon,
+  BookOpenIcon,
+  CalendarIcon,
+  GithubIcon,
+  GraduationIcon,
+  HackerRankIcon,
+  MapPinIcon,
+  SealCheckIcon,
+  TrophyIcon,
+} from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { certifications, education, githubProfile, hackerRank } from "@/content/achievements";
@@ -36,7 +37,7 @@ export function Achievements() {
               <article className="hackerrank-card">
                 <div className="hackerrank-card__head">
                   <span className="icon-tile icon-tile--emerald" aria-hidden="true">
-                    <Trophy size={22} />
+                    <TrophyIcon size={22} />
                   </span>
                   <div>
                     <span className="mono-label">Coding profile</span>
@@ -64,7 +65,7 @@ export function Achievements() {
                   <ul className="hackerrank-card__achievements">
                     {hackerRank.verifiedAchievements.map((item) => (
                       <li key={item.label}>
-                        <BadgeCheck size={16} aria-hidden="true" />
+                        <SealCheckIcon size={16} />
                         <span>
                           <strong>{item.label}</strong> {item.detail}
                         </span>
@@ -73,7 +74,7 @@ export function Achievements() {
                   </ul>
                 ) : (
                   <p className="hackerrank-card__note">
-                    <BadgeCheck size={15} aria-hidden="true" />
+                    <SealCheckIcon size={15} />
                     {hackerRank.note}
                   </p>
                 )}
@@ -85,7 +86,7 @@ export function Achievements() {
                   className="btn btn--ghost btn--small"
                 >
                   Visit HackerRank
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRightIcon size={15} />
                 </a>
               </article>
             </Reveal>
@@ -94,7 +95,7 @@ export function Achievements() {
               <article className="education-card">
                 <div className="education-card__head">
                   <span className="icon-tile icon-tile--violet" aria-hidden="true">
-                    <GraduationCap size={22} />
+                    <GraduationIcon size={22} />
                   </span>
                   <div>
                     <span className="mono-label">Education</span>
@@ -110,10 +111,10 @@ export function Achievements() {
 
                 <div className="education-card__meta">
                   <span>
-                    <MapPin size={15} aria-hidden="true" /> {education.location}
+                    <MapPinIcon size={15} /> {education.location}
                   </span>
                   <span>
-                    <CalendarDays size={15} aria-hidden="true" /> Expected graduation {education.expectedGraduation}
+                    <CalendarIcon size={15} /> Expected graduation {education.expectedGraduation}
                   </span>
                 </div>
 
@@ -132,7 +133,7 @@ export function Achievements() {
 
                 <div className="education-card__coursework">
                   <span className="mono-label">
-                    <BookOpen size={13} aria-hidden="true" /> Core areas of study
+                    <BookOpenIcon size={13} /> Core areas of study
                   </span>
                   <ul className="tag-list">
                     {education.focusAreas.map((area) => (
@@ -151,7 +152,7 @@ export function Achievements() {
               <article className="side-card">
                 <div className="side-card__head">
                   <span className="icon-tile icon-tile--amber" aria-hidden="true">
-                    <Award size={20} />
+                    <AwardIcon size={20} />
                   </span>
                   <div>
                     <span className="mono-label">Learning</span>
@@ -166,7 +167,7 @@ export function Achievements() {
                         <strong>{cert.title}</strong>
                         <span>{cert.issuer}</span>
                       </div>
-                      <BadgeCheck size={17} className="cert-list__icon" aria-hidden="true" />
+                      <SealCheckIcon size={17} className="cert-list__icon" />
                     </li>
                   ))}
                 </ul>
@@ -196,7 +197,7 @@ export function Achievements() {
                   className="btn btn--ghost btn--small"
                 >
                   Visit GitHub
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRightIcon size={15} />
                 </a>
               </article>
             </Reveal>

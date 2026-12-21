@@ -38,16 +38,25 @@ export default function OpengraphImage() {
                 height: "52px",
                 borderRadius: "10px",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
                 backgroundColor: INK,
-                color: PAPER,
-                fontSize: "22px",
-                fontWeight: 600,
-                letterSpacing: "-0.5px",
               }}
             >
-              MU
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+                <path
+                  d="M17 45V21.5L32 35.5L47 21.5V45"
+                  stroke={PAPER}
+                  strokeWidth="5.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M45.5 12.5 48 15.5 53 9"
+                  stroke="#e88569"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "22px", fontWeight: 600 }}>Masih Uddin</span>

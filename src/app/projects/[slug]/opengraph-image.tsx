@@ -63,15 +63,25 @@ export default async function ProjectOpengraphImage({
                 height: "40px",
                 borderRadius: "8px",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
                 backgroundColor: INK,
-                color: PAPER,
-                fontSize: "16px",
-                fontWeight: 600,
               }}
             >
-              MU
+              <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+                <path
+                  d="M17 45V21.5L32 35.5L47 21.5V45"
+                  stroke={PAPER}
+                  strokeWidth="5.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M45.5 12.5 48 15.5 53 9"
+                  stroke="#e88569"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
             Masih Uddin
           </div>

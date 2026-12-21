@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "@/components/icons";
 import { MarginMark } from "@/components/margin-mark";
 
 export const metadata: Metadata = {
@@ -24,10 +24,10 @@ export default function NotFound() {
         </p>
         <div className="not-found__actions">
           <Link href="/" className="btn btn--primary btn--lg">
-            <ArrowLeft size={17} aria-hidden="true" /> Back to home
+            <ArrowLeftIcon size={17} /> Back to home
           </Link>
           <Link href="/#projects" className="btn btn--ghost btn--lg">
-            Explore projects <ArrowUpRight size={17} aria-hidden="true" />
+            Explore projects <ArrowUpRightIcon size={17} />
           </Link>
         </div>
       </div>

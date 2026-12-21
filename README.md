@@ -9,6 +9,7 @@ Built with Next.js (App Router), React, TypeScript, and handcrafted CSS. No UI k
 ## Highlights
 
 - **One deliberate visual direction** — a reviewer’s desk: warm paper, dark ink, a single vermilion accent, Newsreader display type over Instrument Sans, and code-built profile/review sheets instead of decorative gradients or glows.
+- **Hand-inked icon family** — every UI icon is a custom inline SVG drawn on a 24px grid, with a single vermilion detail on selected icons and a matching M-and-tick monogram used in the header, footer, favicon, and OG images.
 
 - **Single-page portfolio** — Home, About, Skills, Experience, Projects, Achievements, and Contact, plus a downloadable resume.
 - **Honest content model** — every claim is grounded in supplied resume/experience details. Skills are labelled as *Working knowledge*, *Familiar — developing*, or *Learning*, and unverified HackerRank stats/badges are not invented.
@@ -27,7 +28,7 @@ Built with Next.js (App Router), React, TypeScript, and handcrafted CSS. No UI k
 | Framework | Next.js 16 (App Router, Turbopack) |
 | UI | React 19, handcrafted CSS (`src/app/globals.css`) |
 | Language | TypeScript |
-| Icons | `lucide-react` + custom inline SVG brand icons |
+| Icons | Custom hand-inked inline SVG icon family + brand icons (no icon library) |
 | Fonts | Newsreader (display), Instrument Sans (body and labels) via `next/font/google` |
 | Email | Resend REST API (optional for local dev) |
 | OG images | `next/og` (`ImageResponse`) |

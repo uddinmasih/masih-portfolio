@@ -1,4 +1,4 @@
-import { BrainCircuit, Code2, FlaskConical } from "lucide-react";
+import { CodeIcon, FlaskIcon, NetworkIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { MarginMark } from "@/components/margin-mark";
@@ -15,17 +15,17 @@ const quickFacts = [
 
 const currently = [
   {
-    icon: Code2,
+    icon: CodeIcon,
     title: "Building full stack foundations",
     text: "Turning core programming skills into complete, thoughtful web experiences.",
   },
   {
-    icon: BrainCircuit,
+    icon: NetworkIcon,
     title: "Exploring LLM training & evaluation",
     text: "Learning how structured feedback and quality review shape better models.",
   },
   {
-    icon: FlaskConical,
+    icon: FlaskIcon,
     title: "Experimenting with AI-assisted workflows",
     text: "Using modern tools to prototype faster, without skipping understanding.",
   },
