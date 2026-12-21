@@ -1,12 +1,14 @@
 # Masih Uddin — Personal Portfolio
 
-A premium, dark-themed personal portfolio for **Masih Uddin**, a third-year B.Tech Computer Science Engineering student, Full Stack Developer, and AI/LLM enthusiast.
+An editorial, paper-and-ink portfolio for **Masih Uddin**, a third-year B.Tech Computer Science Engineering student, Full Stack Developer, and AI/LLM enthusiast.
 
 Built with Next.js (App Router), React, TypeScript, and handcrafted CSS. No UI kit, no tracking scripts, no exposed secrets.
 
 ---
 
 ## Highlights
+
+- **One deliberate visual direction** — a reviewer’s desk: warm paper, dark ink, a single vermilion accent, Newsreader display type over Instrument Sans, and code-built profile/review sheets instead of decorative gradients or glows.
 
 - **Single-page portfolio** — Home, About, Skills, Experience, Projects, Achievements, and Contact, plus a downloadable resume.
 - **Honest content model** — every claim is grounded in supplied resume/experience details. Skills are labelled as *Working knowledge*, *Familiar — developing*, or *Learning*, and unverified HackerRank stats/badges are not invented.
@@ -26,7 +28,7 @@ Built with Next.js (App Router), React, TypeScript, and handcrafted CSS. No UI k
 | UI | React 19, handcrafted CSS (`src/app/globals.css`) |
 | Language | TypeScript |
 | Icons | `lucide-react` + custom inline SVG brand icons |
-| Fonts | Space Grotesk (headings), Inter (body), JetBrains Mono (labels) via `next/font/google` |
+| Fonts | Newsreader (display), Instrument Sans (body and labels) via `next/font/google` |
 | Email | Resend REST API (optional for local dev) |
 | OG images | `next/og` (`ImageResponse`) |
 
@@ -82,7 +84,7 @@ Supporting files:
 
 ### Adding a project
 
-Add a new object to `projects` in `src/content/projects.ts` using an existing `art` variant (`llm`, `web`, `vision`, `frames`, `chart`) and `accent` (`violet`, `cyan`, `emerald`, `sky`, `amber`). The home grid, filters, detail page, next-project link, sitemap, and OG image all pick it up automatically.
+Add a new object to `projects` in `src/content/projects.ts` using an existing `art` variant (`llm`, `web`, `vision`, `frames`, `chart`) and `accent` (`violet`, `cyan`, `emerald`, `sky`, `amber`). The `accent` value is kept as content metadata; the visual system uses one vermilion accent across every card. The home grid, filters, detail page, next-project link, sitemap, and OG image all pick it up automatically.
 
 Project entries include optional `githubUrl` and `demoUrl` fields. They are intentionally unset where no public repository or live demo exists — the UI shows an honest "case study only" note instead.
 

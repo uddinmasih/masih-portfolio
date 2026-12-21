@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { MarginMark } from "@/components/margin-mark";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -12,16 +13,14 @@ export default function NotFound() {
     <main id="main" className="not-found">
       <div className="container not-found__inner">
         <span className="eyebrow">
+          <MarginMark className="eyebrow__mark" />
           <span className="eyebrow__index">404</span>
-          <span className="eyebrow__line" aria-hidden="true" />
-          Signal lost
+          <span className="eyebrow__kicker">Page not found</span>
         </span>
-        <h1>
-          This page drifted <span className="text-gradient">off the grid.</span>
-        </h1>
+        <h1>This page doesn&apos;t exist.</h1>
         <p>
-          The page you&apos;re looking for doesn&apos;t exist or may have moved. Let&apos;s get you
-          back to something useful.
+          The page you&apos;re looking for may have moved. Let&apos;s get you back to something
+          useful.
         </p>
         <div className="not-found__actions">
           <Link href="/" className="btn btn--primary btn--lg">

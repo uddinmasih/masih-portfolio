@@ -15,6 +15,7 @@ import {
   Send,
 } from "lucide-react";
 import { GithubIcon, HackerRankIcon, LinkedinIcon } from "@/components/icons";
+import { MarginMark } from "@/components/margin-mark";
 import { siteConfig, socialLinks } from "@/content/profile";
 import { CONTACT_LIMITS, validateContact, type ContactErrors, type ContactField } from "@/lib/contact";
 
@@ -149,12 +150,12 @@ export function Contact() {
         <div className="contact__grid">
           <div className="contact__intro">
             <p className="eyebrow">
+              <MarginMark className="eyebrow__mark" />
               <span className="eyebrow__index">06</span>
-              <span className="eyebrow__line" aria-hidden="true" />
-              Contact
+              <span className="eyebrow__kicker">Contact</span>
             </p>
             <h2 id="contact-title" className="contact__title">
-              Let&apos;s build something <span className="text-gradient">meaningful together.</span>
+              Have a role or a project in mind?
             </h2>
             <p className="contact__lead">
               Whether you&apos;re hiring for an internship, looking for a collaborator, or have a
@@ -233,7 +234,6 @@ export function Contact() {
 
           <div className="contact__form-wrap">
             <div className="contact-form-card">
-              <div className="contact-form-card__glow" aria-hidden="true" />
 
               {status === "success" && sentTo ? (
                 <div className="contact-success" role="status">
@@ -241,7 +241,7 @@ export function Contact() {
                     <CheckCircle2 size={30} />
                   </span>
                   <span className="mono-label">Message sent</span>
-                  <h3>Thank you, {sentTo.name.split(" ")[0]}!</h3>
+                  <h3>Thanks, {sentTo.name.split(" ")[0]}</h3>
                   <p>
                     Your message is on its way. I&apos;ll get back to you at{" "}
                     <strong>{sentTo.email}</strong> as soon as I can.

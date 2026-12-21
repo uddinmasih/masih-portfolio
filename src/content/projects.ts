@@ -96,14 +96,14 @@ export const projects: Project[] = [
     accent: "cyan",
     art: "web",
     summary:
-      "A premium personal portfolio designed and built end to end — structured content, dedicated case-study pages, technical SEO, and a secure contact flow.",
+      "A personal portfolio designed and built end to end — structured content, dedicated case-study pages, technical SEO, and a secure contact flow.",
     role: "Designer & Full Stack Developer",
     overview: [
       "I built this portfolio to be more than a static resume page: a fast, accessible, and maintainable platform that presents my work honestly and can grow with me.",
       "The site is built with Next.js, React, and TypeScript, backed by a content-first data layer and handcrafted responsive CSS. Every section is driven by structured data, so projects, skills, and experience can be updated without touching layout code.",
     ],
     contributions: [
-      "Designed the visual system — dark theme, typography scale, spacing, and reusable component patterns.",
+      "Designed the visual system — a warm paper-and-ink theme, editorial typography, spacing, and reusable component patterns.",
       "Built a responsive, mobile-first interface with accessible navigation, keyboard support, and reduced-motion handling.",
       "Created a typed content layer for profile, skills, experience, achievements, and detailed project case studies.",
       "Implemented technical SEO: metadata, generated Open Graph image, sitemap, robots.txt, web manifest, and JSON-LD structured data.",

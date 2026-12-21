@@ -29,7 +29,7 @@ export const siteConfig = {
   shortName: "Masih",
   initials: "MU",
   role: "Full Stack Developer & AI/LLM Enthusiast",
-  headline: "Building intelligent solutions through code & AI.",
+  headline: "I build full-stack software and evaluate AI models.",
   tagline: "Driven by Curiosity. Built with Code. Exploring the Future of AI.",
   location: "Bhopal, Madhya Pradesh, India",
   locationShort: "Bhopal, India",

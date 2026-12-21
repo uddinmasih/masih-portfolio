@@ -1,4 +1,4 @@
-import { ShieldCheck, Sparkles } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { experiences } from "@/content/experience";
@@ -32,9 +32,7 @@ export function Experience() {
                     <span className="exp-card__period">{exp.period}</span>
                     <span className="exp-card__type">{exp.type}</span>
                     {exp.featured ? (
-                      <span className="exp-card__focus">
-                        <Sparkles size={13} aria-hidden="true" /> AI focus
-                      </span>
+                      <span className="exp-card__focus">AI focus</span>
                     ) : null}
                   </div>
 

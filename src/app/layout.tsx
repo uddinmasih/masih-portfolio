@@ -1,25 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { siteConfig } from "@/content/profile";
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-instrument-sans",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-newsreader",
+  weight: ["400", "500", "600"],
+  style: ["normal"],
   display: "swap",
 });
 
@@ -72,22 +68,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090b10",
-  colorScheme: "dark",
+  themeColor: "#f7f3ea",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${instrumentSans.variable} ${newsreader.variable}`}>
       <body id="top">
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <div className="site-backdrop" aria-hidden="true">
-          <div className="site-backdrop__glow site-backdrop__glow--a" />
-          <div className="site-backdrop__glow site-backdrop__glow--b" />
-          <div className="site-backdrop__grid" />
-        </div>
         <SiteHeader />
         {children}
         <SiteFooter />

@@ -7,143 +7,163 @@ type ProjectArtProps = {
   label?: string;
 };
 
-const palette: Record<ArtVariant, { a: string; b: string; soft: string }> = {
-  llm: { a: "#8B5CF6", b: "#C4B5FD", soft: "rgba(139,92,246,0.18)" },
-  web: { a: "#38BDF8", b: "#A5F3FC", soft: "rgba(56,189,248,0.16)" },
-  vision: { a: "#34D399", b: "#A7F3D0", soft: "rgba(52,211,153,0.15)" },
-  frames: { a: "#38BDF8", b: "#BAE6FD", soft: "rgba(56,189,248,0.15)" },
-  chart: { a: "#FBBF24", b: "#FDE68A", soft: "rgba(251,191,36,0.14)" },
-};
+/**
+ * Project illustrations are drawn in the site's reviewer-desk palette:
+ * warm paper, ink, and a single vermilion accent. No gradients or glows.
+ */
+const PAPER = "#efe9dd";
+const SHEET = "#fbf8f1";
+const INK = "#211c16";
+const INK_SOFT = "#6a6053";
+const MUTED = "#8f8577";
+const RULE = "rgba(33,28,22,0.2)";
+const RULE_SOFT = "rgba(33,28,22,0.1)";
+const FILL_SOFT = "rgba(33,28,22,0.07)";
+const FILL_MID = "rgba(33,28,22,0.16)";
+const ACCENT = "#b83a1e";
+const ACCENT_SOFT = "rgba(184,58,30,0.1)";
+const ACCENT_RULE = "rgba(184,58,30,0.42)";
+const MOSS = "#3f6b52";
 
-function Base({ variant }: { variant: ArtVariant }) {
-  const { a, b } = palette[variant];
+const sans = "var(--font-instrument-sans), 'Instrument Sans', sans-serif";
+const serif = "var(--font-newsreader), 'Newsreader', Georgia, serif";
+
+function Base({ gridId }: { gridId: string }) {
   return (
     <>
       <defs>
-        <pattern id={`grid-${variant}`} width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M32 0H0V32" fill="none" stroke="rgba(255,255,255,0.045)" strokeWidth="1" />
+        <pattern id={gridId} width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" fill="none" stroke="rgba(33,28,22,0.055)" strokeWidth="1" />
         </pattern>
-        <linearGradient id={`grad-${variant}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={a} />
-          <stop offset="100%" stopColor={b} />
-        </linearGradient>
-        <radialGradient id={`glow-${variant}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={a} stopOpacity="0.38" />
-          <stop offset="100%" stopColor={a} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`fade-${variant}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={a} stopOpacity="0" />
-          <stop offset="50%" stopColor={b} stopOpacity="0.9" />
-          <stop offset="100%" stopColor={a} stopOpacity="0" />
-        </linearGradient>
       </defs>
-      <rect width="800" height="500" fill="#0B0E15" />
-      <rect width="800" height="500" fill={`url(#grid-${variant})`} />
+      <rect width="800" height="500" fill={PAPER} />
+      <rect width="800" height="500" fill={`url(#${gridId})`} />
     </>
+  );
+}
+
+function Tick({ x, y, color = ACCENT, size = 1 }: { x: number; y: number; color?: string; size?: number }) {
+  return (
+    <path
+      d={`M${x - 4.5 * size} ${y + 0.5 * size} l${3.4 * size} ${3.4 * size} l${6.4 * size} ${-8.6 * size}`}
+      stroke={color}
+      strokeWidth={1.8 * size}
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+}
+
+function Arrow({ x1, x2, y }: { x1: number; x2: number; y: number }) {
+  return (
+    <g stroke={INK_SOFT} strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={`M${x1} ${y} H${x2}`} />
+      <path d={`M${x2 - 6} ${y - 5} L${x2} ${y} L${x2 - 6} ${y + 5}`} />
+    </g>
+  );
+}
+
+function Caption({ children }: { children: string }) {
+  return (
+    <text x="400" y="462" textAnchor="middle" fill={INK_SOFT} fontSize="13" fontFamily={sans} fontWeight="500">
+      {children}
+    </text>
   );
 }
 
 function LlmArt() {
   return (
     <>
-      <Base variant="llm" />
-      <circle cx="400" cy="250" r="230" fill="url(#glow-llm)" />
+      <Base gridId="grid-llm" />
 
-      {/* Prompt card */}
+      {/* Prompt sheet */}
       <g>
-        <rect x="46" y="138" width="212" height="224" rx="16" fill="#10141E" stroke="rgba(255,255,255,0.12)" />
-        <circle cx="68" cy="162" r="4" fill="#8B5CF6" />
-        <circle cx="82" cy="162" r="4" fill="rgba(255,255,255,0.22)" />
-        <circle cx="96" cy="162" r="4" fill="rgba(255,255,255,0.22)" />
-        <text x="232" y="166" textAnchor="end" fill="#7C8598" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.4">
+        <rect x="38" y="108" width="218" height="252" rx="12" fill={SHEET} stroke={RULE} />
+        <text x="58" y="136" fill={MUTED} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
           PROMPT
         </text>
-        <line x1="64" y1="184" x2="240" y2="184" stroke="rgba(255,255,255,0.08)" />
-        <rect x="66" y="204" width="52" height="7" rx="3.5" fill="#8B5CF6" opacity="0.9" />
-        <rect x="124" y="204" width="90" height="7" rx="3.5" fill="rgba(255,255,255,0.22)" />
-        <rect x="66" y="224" width="112" height="7" rx="3.5" fill="rgba(255,255,255,0.14)" />
-        <rect x="184" y="224" width="52" height="7" rx="3.5" fill="rgba(196,181,253,0.5)" />
-        <rect x="66" y="244" width="72" height="7" rx="3.5" fill="rgba(255,255,255,0.14)" />
-        <rect x="66" y="270" width="152" height="30" rx="8" fill="rgba(139,92,246,0.12)" stroke="rgba(139,92,246,0.35)" />
-        <rect x="78" y="282" width="84" height="6" rx="3" fill="rgba(196,181,253,0.7)" />
-        <rect x="66" y="316" width="96" height="7" rx="3.5" fill="rgba(255,255,255,0.14)" />
-        <rect x="168" y="316" width="46" height="7" rx="3.5" fill="rgba(255,255,255,0.22)" />
-        <rect x="66" y="336" width="130" height="7" rx="3.5" fill="rgba(255,255,255,0.08)" />
+        <line x1="58" y1="148" x2="236" y2="148" stroke={RULE_SOFT} />
+        <rect x="58" y="164" width="72" height="8" rx="4" fill={INK} />
+        <rect x="138" y="164" width="92" height="8" rx="4" fill={FILL_MID} />
+        <rect x="58" y="186" width="118" height="8" rx="4" fill={FILL_MID} />
+        <rect x="184" y="186" width="46" height="8" rx="4" fill={ACCENT} opacity="0.78" />
+        <rect x="58" y="208" width="84" height="8" rx="4" fill={FILL_MID} />
+        <rect x="58" y="236" width="156" height="30" rx="6" fill={ACCENT_SOFT} stroke={ACCENT_RULE} />
+        <rect x="70" y="247" width="86" height="7" rx="3.5" fill={ACCENT} opacity="0.82" />
+        <text x="58" y="298" fill={INK_SOFT} fontSize="12" fontFamily={sans}>
+          Task and context
+        </text>
+        <text x="58" y="318" fill={MUTED} fontSize="11" fontFamily={sans}>
+          What the model should do
+        </text>
+        <text x="58" y="334" fill={MUTED} fontSize="11" fontFamily={sans}>
+          and how success is judged
+        </text>
       </g>
 
-      {/* Connectors */}
-      <path d="M258 248 C 296 248, 302 250, 322 250" stroke="rgba(196,181,253,0.55)" strokeWidth="1.5" strokeDasharray="5 6" fill="none" />
-      <path d="M478 250 C 502 250, 510 248, 542 248" stroke="rgba(196,181,253,0.55)" strokeWidth="1.5" strokeDasharray="5 6" fill="none" />
-      <circle cx="290" cy="249" r="3.5" fill="#C4B5FD" />
-      <circle cx="514" cy="249" r="3.5" fill="#C4B5FD" />
+      <Arrow x1={266} x2={292} y={234} />
 
-      {/* Model core */}
-      <circle cx="400" cy="250" r="102" fill="none" stroke="rgba(139,92,246,0.2)" strokeDasharray="3 8" />
-      <circle cx="400" cy="250" r="82" fill="none" stroke="rgba(139,92,246,0.32)" />
-      <circle cx="400" cy="250" r="70" fill="none" stroke="rgba(139,92,246,0.16)" />
-      <circle cx="400" cy="250" r="56" fill="#151226" stroke="url(#grad-llm)" strokeWidth="1.5" />
-      <circle cx="400" cy="250" r="56" fill="url(#glow-llm)" />
-      {/* Neural nodes */}
-      <g stroke="rgba(196,181,253,0.55)" strokeWidth="1.2">
-        <line x1="378" y1="232" x2="400" y2="218" />
-        <line x1="400" y1="218" x2="422" y2="232" />
-        <line x1="378" y1="232" x2="386" y2="262" />
-        <line x1="422" y1="232" x2="414" y2="262" />
-        <line x1="386" y1="262" x2="414" y2="262" />
-        <line x1="400" y1="218" x2="400" y2="250" />
-        <line x1="400" y1="250" x2="386" y2="262" />
-        <line x1="400" y1="250" x2="414" y2="262" />
-        <line x1="378" y1="232" x2="400" y2="250" />
-        <line x1="422" y1="232" x2="400" y2="250" />
-        <line x1="400" y1="250" x2="430" y2="284" />
-        <line x1="414" y1="262" x2="430" y2="284" />
-      </g>
-      <g fill="#C4B5FD">
-        <circle cx="378" cy="232" r="4.5" />
-        <circle cx="400" cy="218" r="4.5" />
-        <circle cx="422" cy="232" r="4.5" />
-        <circle cx="386" cy="262" r="4.5" />
-        <circle cx="414" cy="262" r="4.5" />
-        <circle cx="400" cy="250" r="5.5" fill="#fff" />
-        <circle cx="430" cy="284" r="4" fill="#8B5CF6" />
-      </g>
-      <rect x="356" y="94" width="88" height="24" rx="12" fill="rgba(139,92,246,0.14)" stroke="rgba(139,92,246,0.4)" />
-      <text x="400" y="110" textAnchor="middle" fill="#C4B5FD" fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.6">
-        LLM CORE
-      </text>
-
-      {/* Evaluation card */}
+      {/* Evaluation sheet */}
       <g>
-        <rect x="542" y="122" width="212" height="252" rx="16" fill="#10141E" stroke="rgba(255,255,255,0.12)" />
-        <text x="560" y="150" fill="#7C8598" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.4">
+        <rect x="300" y="76" width="212" height="316" rx="12" fill={SHEET} stroke={INK} strokeOpacity="0.5" />
+        <text x="320" y="104" fill={INK} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
           EVALUATION
         </text>
-        <circle cx="734" cy="147" r="4" fill="#34D399" />
-        <line x1="558" y1="164" x2="738" y2="164" stroke="rgba(255,255,255,0.08)" />
+        <circle cx="486" cy="100" r="4" fill={ACCENT} />
+        <line x1="320" y1="116" x2="492" y2="116" stroke={RULE_SOFT} />
+
         {[
-          { y: 184, w: 118, ok: true, label: "Instruction" },
-          { y: 234, w: 92, ok: true, label: "Relevance" },
-          { y: 284, w: 132, ok: true, label: "Quality" },
+          { y: 140, label: "Instruction following", fill: 96 },
+          { y: 206, label: "Relevance", fill: 72 },
+          { y: 272, label: "Quality", fill: 110 },
         ].map((row) => (
           <g key={row.label}>
-            <rect x="558" y={row.y - 14} width="180" height="38" rx="9" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.07)" />
-            <circle cx="576" cy={row.y + 5} r="8" fill={row.ok ? "rgba(52,211,153,0.16)" : "rgba(255,255,255,0.1)"} />
-            <path d={`M572 ${row.y + 5} l3 3 l5 -6`} stroke="#34D399" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="592" y={row.y + 9} fill="#C9D0DE" fontSize="11" fontFamily="var(--font-inter), sans-serif">
+            <Tick x={326} y={row.y} />
+            <text x="340" y={row.y + 4} fill={INK} fontSize="12.5" fontFamily={sans}>
               {row.label}
             </text>
-            <rect x="702" y={row.y - 4} width={row.w * 0.25} height="5" rx="2.5" fill="rgba(196,181,253,0.55)" />
+            <rect x="320" y={row.y + 16} width="172" height="6" rx="3" fill={FILL_SOFT} />
+            <rect x="320" y={row.y + 16} width={row.fill} height="6" rx="3" fill={row.fill > 100 ? ACCENT : INK} />
+            <line x1="320" y1={row.y + 44} x2="492" y2={row.y + 44} stroke={RULE_SOFT} />
           </g>
         ))}
-      </g>
-
-      {/* Footer pill */}
-      <g>
-        <rect x="248" y="414" width="304" height="34" rx="17" fill="rgba(15,19,28,0.9)" stroke="rgba(255,255,255,0.1)" />
-        <text x="400" y="435" textAnchor="middle" fill="#9AA2B4" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.4">
-          PROMPT · EVALUATE · IMPROVE
+        <text x="320" y="356" fill={MUTED} fontSize="11" fontFamily={sans}>
+          Checked against a rubric
+        </text>
+        <text x="320" y="372" fill={MUTED} fontSize="11" fontFamily={sans}>
+          before feedback is written
         </text>
       </g>
+
+      <Arrow x1={516} x2={542} y={234} />
+
+      {/* Feedback sheet */}
+      <g>
+        <rect x="548" y="108" width="214" height="252" rx="12" fill={SHEET} stroke={RULE} />
+        <text x="568" y="136" fill={MUTED} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
+          FEEDBACK
+        </text>
+        <line x1="568" y1="148" x2="742" y2="148" stroke={RULE_SOFT} />
+        {[170, 198, 256, 284].map((y, index) => (
+          <g key={y}>
+            <rect x="568" y={y} width={index % 2 === 0 ? 132 : 112} height="7" rx="3.5" fill={FILL_MID} />
+            {index === 1 || index === 3 ? null : (
+              <Tick x={722} y={y + 3.5} color={index === 0 ? ACCENT : MOSS} size={0.7} />
+            )}
+          </g>
+        ))}
+        <rect x="568" y="222" width="174" height="24" rx="6" fill={ACCENT_SOFT} stroke={ACCENT_RULE} />
+        <rect x="580" y="231" width="108" height="6" rx="3" fill={ACCENT} opacity="0.8" />
+        <text x="568" y="320" fill={INK_SOFT} fontSize="12" fontFamily={sans}>
+          Notes go back to the prompt
+        </text>
+        <text x="568" y="336" fill={MUTED} fontSize="11" fontFamily={sans}>
+          and the next review round
+        </text>
+      </g>
+
+      <Caption>Prompt · evaluate · improve</Caption>
     </>
   );
 }
@@ -151,369 +171,376 @@ function LlmArt() {
 function WebArt() {
   return (
     <>
-      <Base variant="web" />
-      <circle cx="430" cy="250" r="270" fill="url(#glow-web)" />
+      <Base gridId="grid-web" />
 
-      {/* Browser window */}
+      {/* Desktop window */}
       <g>
-        <rect x="86" y="66" width="590" height="368" rx="18" fill="#0F131C" stroke="rgba(255,255,255,0.14)" />
-        <path d="M86 110 H676" stroke="rgba(255,255,255,0.1)" />
-        <circle cx="112" cy="88" r="5" fill="#F87171" opacity="0.75" />
-        <circle cx="128" cy="88" r="5" fill="#FBBF24" opacity="0.75" />
-        <circle cx="144" cy="88" r="5" fill="#34D399" opacity="0.75" />
-        <rect x="236" y="76" width="244" height="24" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.07)" />
-        <text x="358" y="92" textAnchor="middle" fill="#8E97A9" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace">
+        <rect x="52" y="62" width="512" height="336" rx="14" fill={SHEET} stroke={RULE} />
+        <line x1="52" y1="98" x2="564" y2="98" stroke={RULE_SOFT} />
+        <circle cx="76" cy="80" r="4.5" fill={FILL_MID} />
+        <circle cx="92" cy="80" r="4.5" fill={FILL_MID} />
+        <circle cx="108" cy="80" r="4.5" fill={ACCENT} opacity="0.8" />
+        <rect x="204" y="69" width="208" height="22" rx="11" fill={FILL_SOFT} />
+        <text x="308" y="84" textAnchor="middle" fill={INK_SOFT} fontSize="11" fontFamily={sans}>
           masihuddin.dev
         </text>
 
         {/* Mini nav */}
-        <rect x="114" y="132" width="40" height="12" rx="6" fill="url(#grad-web)" />
-        <rect x="466" y="135" width="30" height="6" rx="3" fill="rgba(255,255,255,0.22)" />
-        <rect x="506" y="135" width="30" height="6" rx="3" fill="rgba(255,255,255,0.22)" />
-        <rect x="546" y="135" width="30" height="6" rx="3" fill="rgba(255,255,255,0.22)" />
-        <rect x="594" y="128" width="52" height="19" rx="9.5" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.5)" />
-
-        {/* Copy */}
-        <rect x="114" y="188" width="96" height="20" rx="10" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)" />
-        <circle cx="127" cy="198" r="3" fill="#34D399" />
-        <rect x="136" y="195" width="62" height="6" rx="3" fill="rgba(165,243,252,0.75)" />
-
-        <text x="114" y="260" fill="#FFFFFF" fontSize="34" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="-1.2">
-          Building with
+        <text x="76" y="128" fill={INK} fontSize="13" fontFamily={serif} fontWeight="600">
+          Masih Uddin
         </text>
-        <text x="114" y="300" fill="#7DD3FC" fontSize="34" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="-1.2">
-          code &amp; AI.
+        <rect x="374" y="122" width="28" height="5" rx="2.5" fill={FILL_MID} />
+        <rect x="410" y="122" width="28" height="5" rx="2.5" fill={FILL_MID} />
+        <rect x="446" y="122" width="28" height="5" rx="2.5" fill={FILL_MID} />
+        <rect x="490" y="114" width="52" height="22" rx="5" fill={INK} />
+
+        {/* Mini headline */}
+        <text x="76" y="184" fill={INK} fontSize="31" fontFamily={serif} fontWeight="500" letterSpacing="-0.6">
+          I build full-stack
+        </text>
+        <text x="76" y="220" fill={INK} fontSize="31" fontFamily={serif} fontWeight="500" letterSpacing="-0.6">
+          software and
+        </text>
+        <text x="76" y="256" fill={ACCENT} fontSize="31" fontFamily={serif} fontWeight="500" letterSpacing="-0.6">
+          evaluate AI models.
         </text>
 
-        <rect x="114" y="324" width="242" height="7" rx="3.5" fill="rgba(255,255,255,0.2)" />
-        <rect x="114" y="340" width="210" height="7" rx="3.5" fill="rgba(255,255,255,0.12)" />
-        <rect x="114" y="356" width="176" height="7" rx="3.5" fill="rgba(255,255,255,0.12)" />
+        <rect x="76" y="280" width="196" height="6" rx="3" fill={FILL_MID} />
+        <rect x="76" y="294" width="164" height="6" rx="3" fill={FILL_SOFT} />
+        <rect x="76" y="308" width="140" height="6" rx="3" fill={FILL_SOFT} />
+        <rect x="76" y="340" width="96" height="28" rx="6" fill={INK} />
+        <rect x="184" y="340" width="96" height="28" rx="6" fill="none" stroke={RULE} />
 
-        <rect x="114" y="386" width="92" height="28" rx="8" fill="url(#grad-web)" />
-        <rect x="218" y="386" width="92" height="28" rx="8" fill="none" stroke="rgba(255,255,255,0.2)" />
-
-        {/* Visual panel inside browser */}
-        <rect x="398" y="172" width="248" height="218" rx="16" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.09)" />
-        <circle cx="522" cy="282" r="76" fill="none" stroke="rgba(56,189,248,0.22)" strokeDasharray="4 7" />
-        <circle cx="522" cy="282" r="54" fill="none" stroke="rgba(139,92,246,0.35)" />
-        <circle cx="522" cy="282" r="34" fill="rgba(56,189,248,0.1)" stroke="url(#grad-web)" strokeWidth="1.5" />
-        <circle cx="522" cy="282" r="8" fill="#A5F3FC" />
-        <circle cx="598" cy="282" r="4.5" fill="#38BDF8" />
-        <circle cx="522" cy="206" r="3.5" fill="#C4B5FD" />
-        <circle cx="446" cy="318" r="3" fill="#34D399" />
-        <rect x="414" y="186" width="76" height="22" rx="6" fill="#121826" stroke="rgba(255,255,255,0.1)" />
-        <text x="452" y="201" textAnchor="middle" fill="#7DD3FC" fontSize="9" fontFamily="var(--font-jetbrains-mono), monospace">
-          {"<UI />"}
+        {/* Mini review sheet inside the page */}
+        <rect x="336" y="146" width="204" height="228" rx="10" fill={PAPER} stroke={RULE} />
+        <text x="354" y="170" fill={MUTED} fontSize="10" fontFamily={sans} fontWeight="600" letterSpacing="1.1">
+          PROFILE REVIEW
         </text>
-        <rect x="556" y="358" width="76" height="22" rx="6" fill="#121826" stroke="rgba(255,255,255,0.1)" />
-        <text x="594" y="373" textAnchor="middle" fill="#C4B5FD" fontSize="9" fontFamily="var(--font-jetbrains-mono), monospace">
-          {"{ API }"}
-        </text>
+        <line x1="354" y1="180" x2="522" y2="180" stroke={RULE_SOFT} />
+        {[204, 240, 276, 312].map((y, index) => (
+          <g key={y}>
+            <Tick x={362} y={y} color={index === 2 ? ACCENT : INK_SOFT} size={0.7} />
+            <rect x="378" y={y - 4} width={index === 1 ? 88 : 116} height="7" rx="3.5" fill={FILL_MID} />
+            <rect x="378" y={y + 10} width={index === 0 ? 72 : 96} height="5" rx="2.5" fill={FILL_SOFT} />
+          </g>
+        ))}
       </g>
 
-      {/* Mobile frame */}
+      {/* Phone */}
       <g>
-        <rect x="656" y="248" width="104" height="190" rx="20" fill="#0F131C" stroke="rgba(255,255,255,0.18)" />
-        <rect x="686" y="260" width="44" height="6" rx="3" fill="rgba(255,255,255,0.18)" />
-        <rect x="672" y="286" width="54" height="6" rx="3" fill="rgba(56,189,248,0.7)" />
-        <rect x="672" y="304" width="72" height="12" rx="4" fill="rgba(255,255,255,0.85)" />
-        <rect x="672" y="322" width="58" height="12" rx="4" fill="#7DD3FC" opacity="0.85" />
-        <rect x="672" y="346" width="72" height="5" rx="2.5" fill="rgba(255,255,255,0.2)" />
-        <rect x="672" y="358" width="56" height="5" rx="2.5" fill="rgba(255,255,255,0.12)" />
-        <rect x="672" y="382" width="50" height="22" rx="7" fill="url(#grad-web)" />
+        <rect x="600" y="176" width="146" height="244" rx="20" fill={SHEET} stroke={INK} strokeOpacity="0.42" />
+        <rect x="654" y="188" width="38" height="5" rx="2.5" fill={FILL_MID} />
+        <text x="618" y="226" fill={INK} fontSize="17" fontFamily={serif} fontWeight="500">
+          Masih Uddin
+        </text>
+        <rect x="618" y="240" width="88" height="5" rx="2.5" fill={FILL_MID} />
+        <rect x="618" y="266" width="104" height="8" rx="4" fill={INK} />
+        <rect x="618" y="282" width="82" height="8" rx="4" fill={ACCENT} opacity="0.8" />
+        <rect x="618" y="298" width="96" height="8" rx="4" fill={INK} />
+        <line x1="618" y1="324" x2="728" y2="324" stroke={RULE_SOFT} />
+        <rect x="618" y="338" width="110" height="5" rx="2.5" fill={FILL_MID} />
+        <rect x="618" y="350" width="86" height="5" rx="2.5" fill={FILL_SOFT} />
+        <rect x="618" y="378" width="72" height="24" rx="6" fill={INK} />
       </g>
 
-      {/* Floating chips */}
       <g>
-        <rect x="596" y="98" width="132" height="34" rx="10" fill="#10141E" stroke="rgba(255,255,255,0.12)" />
-        <circle cx="616" cy="115" r="5" fill="#34D399" opacity="0.9" />
-        <text x="630" y="119" fill="#C9D0DE" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace">
-          Responsive
+        <path d="M600 300 H570" stroke={INK_SOFT} strokeWidth="1.2" strokeDasharray="3 4" fill="none" />
+        <text x="566" y="296" textAnchor="end" fill={INK_SOFT} fontSize="11.5" fontFamily={sans}>
+          Same page, smaller screen
         </text>
       </g>
-      <g>
-        <rect x="30" y="360" width="126" height="34" rx="10" fill="#10141E" stroke="rgba(255,255,255,0.12)" />
-        <circle cx="50" cy="377" r="5" fill="#38BDF8" />
-        <text x="64" y="381" fill="#C9D0DE" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace">
-          Accessible
-        </text>
-      </g>
+
+      <Caption>Responsive interface · Next.js, React, TypeScript</Caption>
     </>
   );
 }
 
 function VisionArt() {
+  const boxes = [
+    { x: 96, y: 146, w: 128, h: 152, label: "object_01" },
+    { x: 262, y: 122, w: 148, h: 104, label: "object_02" },
+    { x: 246, y: 250, w: 98, h: 96, label: "object_03" },
+  ];
   return (
     <>
-      <Base variant="vision" />
-      <circle cx="360" cy="250" r="250" fill="url(#glow-vision)" />
+      <Base gridId="grid-vision" />
 
-      {/* Image canvas */}
+      {/* Image frame */}
       <g>
-        <rect x="64" y="72" width="500" height="336" rx="18" fill="#0D1219" stroke="rgba(255,255,255,0.12)" />
-        <rect x="84" y="92" width="460" height="296" rx="10" fill="#0F1722" />
-        {/* Scene shapes */}
-        <path d="M84 340 L220 230 L330 310 L430 220 L544 330 V388 H84 Z" fill="rgba(52,211,153,0.08)" />
-        <circle cx="462" cy="158" r="28" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.3)" />
-        <rect x="152" y="176" width="92" height="138" rx="10" fill="rgba(96,165,250,0.12)" stroke="rgba(147,197,253,0.28)" />
-        <rect x="318" y="162" width="112" height="82" rx="12" fill="rgba(196,181,253,0.1)" stroke="rgba(196,181,253,0.25)" />
-        <rect x="286" y="296" width="76" height="76" rx="14" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.25)" />
+        <rect x="48" y="78" width="468" height="322" rx="12" fill={SHEET} stroke={RULE} />
+        <rect x="68" y="98" width="428" height="282" rx="6" fill={PAPER} />
+        {/* Quiet scene */}
+        <path d="M68 354 L190 260 L292 322 L382 248 L496 342 V380 H68 Z" fill={FILL_SOFT} />
+        <circle cx="420" cy="152" r="24" fill={FILL_SOFT} stroke={FILL_MID} />
+        <rect x="118" y="176" width="70" height="110" rx="8" fill={FILL_SOFT} stroke={FILL_MID} />
+        <rect x="286" y="160" width="96" height="60" rx="8" fill={FILL_SOFT} stroke={FILL_MID} />
+        <rect x="260" y="276" width="66" height="62" rx="8" fill={FILL_SOFT} stroke={FILL_MID} />
 
         {/* Bounding boxes */}
-        <g stroke="url(#grad-vision)" strokeWidth="1.8" fill="none">
-          <rect x="136" y="160" width="122" height="168" rx="4" />
-          <rect x="304" y="148" width="142" height="110" rx="4" />
-          <rect x="272" y="282" width="104" height="104" rx="4" />
-        </g>
-        <g fill="#0B0E15" stroke="rgba(52,211,153,0.5)" strokeWidth="1">
-          <rect x="136" y="136" width="76" height="20" rx="4" />
-          <rect x="304" y="124" width="86" height="20" rx="4" />
-          <rect x="272" y="258" width="68" height="20" rx="4" />
-        </g>
-        <g fill="#A7F3D0" fontSize="9" fontFamily="var(--font-jetbrains-mono), monospace">
-          <text x="146" y="150">object_01</text>
-          <text x="314" y="138">object_02</text>
-          <text x="282" y="272">object_03</text>
-        </g>
-        {/* Corner handles */}
-        {[
-          [136, 160],
-          [258, 160],
-          [136, 328],
-          [258, 328],
-          [304, 148],
-          [446, 148],
-          [304, 258],
-          [446, 258],
-        ].map(([x, y]) => (
-          <rect key={`${x}-${y}`} x={x - 3} y={y - 3} width="6" height="6" fill="#A7F3D0" />
+        {boxes.map((box, index) => (
+          <g key={box.label}>
+            <rect
+              x={box.x}
+              y={box.y}
+              width={box.w}
+              height={box.h}
+              rx="3"
+              fill="none"
+              stroke={index === 0 ? ACCENT : INK}
+              strokeWidth="1.6"
+            />
+            <rect x={box.x} y={box.y - 20} width="74" height="18" rx="3" fill={SHEET} stroke={index === 0 ? ACCENT_RULE : RULE} />
+            <text x={box.x + 7} y={box.y - 7} fill={index === 0 ? ACCENT : INK_SOFT} fontSize="10.5" fontFamily={sans} fontWeight="500">
+              {box.label}
+            </text>
+            {/* Corner handles */}
+            <rect x={box.x - 3} y={box.y - 3} width="6" height="6" fill={index === 0 ? ACCENT : INK} />
+            <rect x={box.x + box.w - 3} y={box.y + box.h - 3} width="6" height="6" fill={index === 0 ? ACCENT : INK} />
+          </g>
         ))}
+
         {/* Scan line */}
-        <rect x="84" y="236" width="460" height="2" fill="url(#fade-vision)" />
+        <line x1="68" y1="238" x2="496" y2="238" stroke={ACCENT} strokeWidth="1.4" strokeDasharray="6 5" />
+        <text x="80" y="114" fill={MUTED} fontSize="10.5" fontFamily={sans} fontWeight="600" letterSpacing="1.1">
+          FRAME 0142
+        </text>
       </g>
 
       {/* QA panel */}
       <g>
-        <rect x="592" y="86" width="156" height="322" rx="16" fill="#10141E" stroke="rgba(255,255,255,0.12)" />
-        <text x="610" y="116" fill="#7C8598" fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.4">
-          QA PIPELINE
+        <rect x="544" y="78" width="212" height="322" rx="12" fill={SHEET} stroke={RULE} />
+        <text x="564" y="106" fill={INK} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
+          QA CHECKLIST
         </text>
-        <line x1="608" y1="130" x2="732" y2="130" stroke="rgba(255,255,255,0.08)" />
+        <line x1="564" y1="118" x2="736" y2="118" stroke={RULE_SOFT} />
         {[
-          { label: "Bounding boxes", y: 154 },
-          { label: "Class labels", y: 202 },
-          { label: "Edge cases", y: 250 },
-          { label: "Guideline check", y: 298 },
-          { label: "Final review", y: 346 },
+          { label: "Bounding boxes", y: 148 },
+          { label: "Class labels", y: 190 },
+          { label: "Edge cases", y: 232 },
+          { label: "Guideline check", y: 274 },
+          { label: "Final review", y: 316 },
         ].map((step, index) => (
           <g key={step.label}>
-            <circle cx="620" cy={step.y} r="10" fill={index < 4 ? "rgba(52,211,153,0.16)" : "rgba(255,255,255,0.06)"} stroke={index < 4 ? "rgba(52,211,153,0.5)" : "rgba(255,255,255,0.14)"} />
             {index < 4 ? (
-              <path d={`M615 ${step.y} l3.5 3.5 l6 -7`} stroke="#34D399" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <Tick x={570} y={step.y} color={index === 3 ? ACCENT : MOSS} size={0.8} />
             ) : (
-              <circle cx="620" cy={step.y} r="3" fill="#7C8598" />
+              <circle cx="570" cy={step.y} r="4.5" fill="none" stroke={MUTED} strokeWidth="1.4" />
             )}
-            <text x="638" y={step.y + 4} fill="#C9D0DE" fontSize="11" fontFamily="var(--font-inter), sans-serif">
+            <text x="586" y={step.y + 4} fill={index === 4 ? MUTED : INK_SOFT} fontSize="12.5" fontFamily={sans}>
               {step.label}
             </text>
+            <line x1="564" y1={step.y + 20} x2="736" y2={step.y + 20} stroke={RULE_SOFT} />
           </g>
         ))}
-      </g>
-
-      {/* Footer chip */}
-      <g>
-        <rect x="64" y="430" width="230" height="32" rx="16" fill="rgba(15,19,28,0.9)" stroke="rgba(255,255,255,0.1)" />
-        <text x="179" y="450" textAnchor="middle" fill="#9AA2B4" fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.2">
-          PYTHON · OPENCV · PANDAS
+        <text x="564" y="376" fill={MUTED} fontSize="11" fontFamily={sans}>
+          Annotated, checked, then
+        </text>
+        <text x="564" y="392" fill={MUTED} fontSize="11" fontFamily={sans}>
+          sent for a second pass
         </text>
       </g>
+
+      <Caption>Object annotation · quality review · documentation</Caption>
     </>
   );
 }
 
-function Hand({ rotate = 0, x, y, color }: { rotate?: number; x: number; y: number; color: string }) {
+function Hand({ rotate = 0, x, y, color, fill }: { rotate?: number; x: number; y: number; color: string; fill: string }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="-21" y="-8" width="42" height="46" rx="14" fill="rgba(56,189,248,0.06)" />
-      <path d="M-14 -8 V-38" />
-      <path d="M-4 -8 V-48" />
-      <path d="M6 -8 V-44" />
-      <path d="M16 -8 V-32" />
-      <path d="M-21 14 L-42 2" />
+    <g transform={`translate(${x} ${y}) rotate(${rotate})`} fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="-20" y="-8" width="40" height="44" rx="13" fill={fill} />
+      <path d="M-13 -8 V-36" />
+      <path d="M-4 -8 V-46" />
+      <path d="M5 -8 V-42" />
+      <path d="M15 -8 V-30" />
+      <path d="M-20 13 L-40 2" />
     </g>
   );
 }
 
 function FramesArt() {
   const frames = [
-    { label: "F 001", x: 104, rotate: -20 },
-    { label: "F 002", x: 254, rotate: -6 },
-    { label: "F 003", x: 404, rotate: 8 },
-    { label: "F 004", x: 554, rotate: 22 },
+    { label: "F 001", x: 86, rotate: -18 },
+    { label: "F 002", x: 244, rotate: -5 },
+    { label: "F 003", x: 402, rotate: 7 },
+    { label: "F 004", x: 560, rotate: 20 },
   ];
   return (
     <>
-      <Base variant="frames" />
-      <circle cx="400" cy="220" r="260" fill="url(#glow-frames)" />
+      <Base gridId="grid-frames" />
 
       <g>
-        <rect x="70" y="86" width="660" height="318" rx="18" fill="#0E121B" stroke="rgba(255,255,255,0.12)" />
-        <text x="96" y="118" fill="#7C8598" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.5">
+        <rect x="48" y="78" width="704" height="292" rx="12" fill={SHEET} stroke={RULE} />
+        <text x="70" y="106" fill={MUTED} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
           FRAME-LEVEL ANNOTATION
         </text>
-        <circle cx="700" cy="114" r="4" fill="#38BDF8" />
-        <text x="688" y="118" textAnchor="end" fill="#8E97A9" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace">
+        <text x="730" y="106" textAnchor="end" fill={INK_SOFT} fontSize="11.5" fontFamily={sans}>
           gesture / open_palm
         </text>
-        <line x1="96" y1="132" x2="704" y2="132" stroke="rgba(255,255,255,0.08)" />
+        <line x1="70" y1="118" x2="730" y2="118" stroke={RULE_SOFT} />
 
-        {frames.map((frame, index) => (
-          <g key={frame.label}>
-            <rect
-              x={frame.x}
-              y="150"
-              width="132"
-              height="186"
-              rx="12"
-              fill={index === 1 ? "rgba(56,189,248,0.06)" : "rgba(255,255,255,0.025)"}
-              stroke={index === 1 ? "rgba(56,189,248,0.6)" : "rgba(255,255,255,0.1)"}
-            />
-            <text x={frame.x + 14} y="172" fill={index === 1 ? "#7DD3FC" : "#7C8598"} fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace">
-              {frame.label}
-            </text>
-            <Hand x={frame.x + 66} y={262} rotate={frame.rotate} color={index === 1 ? "#7DD3FC" : "rgba(186,230,253,0.5)"} />
-            {index === 1 ? (
-              <>
-                <path d={`M${frame.x + 6} 154 h18 M${frame.x + 6} 154 v18`} stroke="#7DD3FC" strokeWidth="2" fill="none" />
-                <path d={`M${frame.x + 126} 332 h-18 M${frame.x + 126} 332 v-18`} stroke="#7DD3FC" strokeWidth="2" fill="none" />
-              </>
-            ) : null}
-          </g>
-        ))}
+        {frames.map((frame, index) => {
+          const active = index === 1;
+          return (
+            <g key={frame.label}>
+              <rect
+                x={frame.x}
+                y="136"
+                width="140"
+                height="156"
+                rx="8"
+                fill={active ? ACCENT_SOFT : PAPER}
+                stroke={active ? ACCENT : RULE}
+                strokeWidth={active ? 1.5 : 1}
+              />
+              <text x={frame.x + 12} y="157" fill={active ? ACCENT : MUTED} fontSize="10.5" fontFamily={sans} fontWeight="600">
+                {frame.label}
+              </text>
+              <Hand x={frame.x + 70} y={232} rotate={frame.rotate} color={active ? ACCENT : INK_SOFT} fill={active ? "rgba(251,248,241,0.7)" : "none"} />
+              {active ? (
+                <>
+                  <path d={`M${frame.x + 7} 143 h16 M${frame.x + 7} 143 v16`} stroke={ACCENT} strokeWidth="1.8" fill="none" />
+                  <path d={`M${frame.x + 133} 285 h-16 M${frame.x + 133} 285 v-16`} stroke={ACCENT} strokeWidth="1.8" fill="none" />
+                </>
+              ) : null}
+            </g>
+          );
+        })}
 
         {/* Timeline */}
-        <line x1="96" y1="366" x2="704" y2="366" stroke="rgba(255,255,255,0.14)" />
-        <rect x="96" y="366" width="244" height="3" rx="1.5" fill="url(#grad-frames)" />
-        {[170, 320, 470, 620].map((x, index) => (
-          <g key={x}>
-            <path d={`M${x} 358 l8 8 l-8 8 l-8 -8 Z`} fill={index === 1 ? "#7DD3FC" : "#0E121B"} stroke={index === 1 ? "#7DD3FC" : "rgba(186,230,253,0.5)"} strokeWidth="1.5" />
-            <text x={x} y="388" textAnchor="middle" fill="#6B7487" fontSize="8.5" fontFamily="var(--font-jetbrains-mono), monospace">
+        <line x1="70" y1="330" x2="730" y2="330" stroke={FILL_MID} strokeWidth="1.4" />
+        <rect x="70" y="330" width="288" height="3" rx="1.5" fill={INK} />
+        {[
+          { x: 164, active: false },
+          { x: 322, active: true },
+          { x: 480, active: false },
+          { x: 638, active: false },
+        ].map((point, index) => (
+          <g key={point.x}>
+            <rect
+              x={point.x - 5}
+              y="325"
+              width="10"
+              height="10"
+              transform={`rotate(45 ${point.x} 330)`}
+              fill={point.active ? ACCENT : SHEET}
+              stroke={point.active ? ACCENT : INK_SOFT}
+              strokeWidth="1.3"
+            />
+            <text x={point.x} y="354" textAnchor="middle" fill={MUTED} fontSize="10" fontFamily={sans}>
               0{index + 1}
             </text>
           </g>
         ))}
       </g>
 
-      <g>
-        <rect x="588" y="42" width="160" height="32" rx="16" fill="rgba(15,19,28,0.92)" stroke="rgba(255,255,255,0.1)" />
-        <text x="668" y="62" textAnchor="middle" fill="#9AA2B4" fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.1">
-          PYTHON · OPENCV
-        </text>
-      </g>
+      <Caption>Frame sequence · consistency checks · structured dataset</Caption>
     </>
   );
 }
 
 function ChartArt() {
   const bars = [
-    { x: 136, h: 86 },
-    { x: 188, h: 128 },
-    { x: 240, h: 102 },
-    { x: 292, h: 162 },
-    { x: 344, h: 140 },
-    { x: 396, h: 196 },
-    { x: 448, h: 176 },
+    { x: 112, h: 74 },
+    { x: 158, h: 104 },
+    { x: 204, h: 88 },
+    { x: 250, h: 134 },
+    { x: 296, h: 116 },
+    { x: 342, h: 158 },
+    { x: 388, h: 142 },
+    { x: 434, h: 176 },
   ];
   const points = [
-    [140, 244],
-    [190, 218],
-    [244, 232],
-    [292, 196],
-    [342, 184],
-    [396, 152],
-    [452, 138],
+    [116, 250],
+    [162, 228],
+    [208, 238],
+    [254, 206],
+    [300, 196],
+    [346, 168],
+    [392, 158],
+    [452, 136],
   ];
   return (
     <>
-      <Base variant="chart" />
-      <circle cx="360" cy="250" r="250" fill="url(#glow-chart)" />
+      <Base gridId="grid-chart" />
 
-      {/* Main chart card */}
+      {/* Main chart */}
       <g>
-        <rect x="64" y="78" width="466" height="330" rx="18" fill="#0F131C" stroke="rgba(255,255,255,0.12)" />
-        <text x="90" y="112" fill="#7C8598" fontSize="10" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.4">
-          DOWNLOAD DRIVERS / REGRESSION
+        <rect x="44" y="72" width="460" height="334" rx="12" fill={SHEET} stroke={RULE} />
+        <text x="68" y="100" fill={INK} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
+          APP STORE DATA / REGRESSION
         </text>
-        <circle cx="498" cy="108" r="4" fill="#FBBF24" />
-        <line x1="90" y1="126" x2="504" y2="126" stroke="rgba(255,255,255,0.08)" />
+        <text x="480" y="100" textAnchor="end" fill={MUTED} fontSize="11" fontFamily={sans}>
+          rating vs. size
+        </text>
+        <line x1="68" y1="112" x2="480" y2="112" stroke={RULE_SOFT} />
 
-        {/* grid lines */}
-        {[168, 216, 264, 312].map((y) => (
-          <line key={y} x1="104" y1={y} x2="504" y2={y} stroke="rgba(255,255,255,0.055)" strokeDasharray="3 6" />
+        {[164, 210, 256, 302, 348].map((y) => (
+          <line key={y} x1="76" y1={y} x2="480" y2={y} stroke={RULE_SOFT} strokeDasharray="3 6" />
         ))}
-        {/* Bars */}
+
         {bars.map((bar) => (
-          <rect key={bar.x} x={bar.x} y={352 - bar.h} width="32" height={bar.h} rx="6" fill="url(#grad-chart)" opacity="0.38" />
+          <rect key={bar.x} x={bar.x} y={380 - bar.h} width="28" height={bar.h} rx="3" fill={FILL_MID} />
         ))}
-        {/* Trend line */}
+        <rect x="434" y={380 - 176} width="28" height="176" rx="3" fill={ACCENT} opacity="0.82" />
+
         <polyline
           points={points.map(([x, y]) => `${x},${y}`).join(" ")}
           fill="none"
-          stroke="#FDE68A"
-          strokeWidth="2.2"
+          stroke={INK}
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Dots */}
-        {points.map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill="#0F131C" stroke="#FBBF24" strokeWidth="2" />
+        {points.map(([x, y], index) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={index === points.length - 1 ? 5 : 3.5} fill={SHEET} stroke={index === points.length - 1 ? ACCENT : INK} strokeWidth="1.8" />
         ))}
-        {/* Axis */}
-        <line x1="104" y1="352" x2="504" y2="352" stroke="rgba(255,255,255,0.16)" />
-        <line x1="104" y1="150" x2="104" y2="352" stroke="rgba(255,255,255,0.1)" />
-        <g fill="#6B7487" fontSize="8.5" fontFamily="var(--font-jetbrains-mono), monospace">
-          <text x="140" y="378">PRICE</text>
-          <text x="238" y="378">RATING</text>
-          <text x="342" y="378">REVIEWS</text>
-          <text x="450" y="378">SIZE</text>
+
+        <line x1="76" y1="380" x2="480" y2="380" stroke={FILL_MID} />
+        <g fill={MUTED} fontSize="10.5" fontFamily={sans}>
+          <text x="126" y="398" textAnchor="middle">PRICE</text>
+          <text x="218" y="398" textAnchor="middle">RATING</text>
+          <text x="310" y="398" textAnchor="middle">REVIEWS</text>
+          <text x="448" y="398" textAnchor="middle">SIZE</text>
         </g>
+        <text x="68" y="434" fill={INK_SOFT} fontSize="11.5" fontFamily={sans}>
+          Bars: drivers · Line: fitted trend
+        </text>
       </g>
 
-      {/* Side cards */}
+      {/* Side notes */}
       <g>
-        <rect x="554" y="78" width="186" height="152" rx="16" fill="#0F131C" stroke="rgba(255,255,255,0.12)" />
-        <text x="574" y="106" fill="#7C8598" fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.3">
+        <rect x="526" y="72" width="230" height="156" rx="12" fill={SHEET} stroke={RULE} />
+        <text x="546" y="100" fill={INK_SOFT} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
           MODEL FIT
         </text>
-        <path d="M572 190 C 606 182, 640 158, 716 130" stroke="#FBBF24" strokeWidth="2" fill="none" strokeLinecap="round" />
-        <path d="M572 204 C 606 198, 652 180, 716 160" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" fill="none" strokeDasharray="4 5" />
-        <circle cx="640" cy="166" r="4" fill="#FDE68A" />
-        <text x="574" y="220" fill="#9AA2B4" fontSize="9" fontFamily="var(--font-jetbrains-mono), monospace">
-          regression · evaluation
+        <path d="M548 190 C 590 184, 636 162, 734 128" stroke={ACCENT} strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M548 200 C 594 196, 656 178, 734 158" stroke={FILL_MID} strokeWidth="1.6" fill="none" strokeDasharray="4 5" />
+        <circle cx="650" cy="152" r="4" fill={ACCENT} />
+        <text x="546" y="216" fill={MUTED} fontSize="11" fontFamily={sans}>
+          Regression and error checks
         </text>
       </g>
 
       <g>
-        <rect x="554" y="252" width="186" height="156" rx="16" fill="#0F131C" stroke="rgba(255,255,255,0.12)" />
-        <text x="574" y="280" fill="#7C8598" fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.3">
+        <rect x="526" y="250" width="230" height="156" rx="12" fill={SHEET} stroke={RULE} />
+        <text x="546" y="278" fill={INK_SOFT} fontSize="11" fontFamily={sans} fontWeight="600" letterSpacing="1.2">
           DASHBOARD
         </text>
         {[
-          { w: 132, y: 302, color: "#FBBF24", opacity: 0.9 },
-          { w: 96, y: 326, color: "#FDE68A", opacity: 0.55 },
-          { w: 114, y: 350, color: "#FBBF24", opacity: 0.45 },
-          { w: 72, y: 374, color: "#FDE68A", opacity: 0.4 },
+          { w: 156, y: 300, fill: INK, opacity: 0.85 },
+          { w: 112, y: 322, fill: FILL_MID, opacity: 1 },
+          { w: 134, y: 344, fill: FILL_MID, opacity: 1 },
+          { w: 84, y: 366, fill: ACCENT, opacity: 0.8 },
         ].map((bar) => (
-          <rect key={bar.y} x="574" y={bar.y} width={bar.w} height="9" rx="4.5" fill={bar.color} opacity={bar.opacity} />
+          <rect key={bar.y} x="546" y={bar.y} width={bar.w} height="9" rx="3" fill={bar.fill} opacity={bar.opacity} />
         ))}
-      </g>
-
-      <g>
-        <rect x="64" y="432" width="224" height="30" rx="15" fill="rgba(15,19,28,0.9)" stroke="rgba(255,255,255,0.1)" />
-        <text x="176" y="451" textAnchor="middle" fill="#9AA2B4" fontSize="9.5" fontFamily="var(--font-jetbrains-mono), monospace" letterSpacing="1.2">
-          PYTHON · REGRESSION · POWER BI
+        <text x="546" y="392" fill={MUTED} fontSize="11" fontFamily={sans}>
+          Reported to a non-technical audience
         </text>
       </g>
+
+      <Caption>Data preparation · regression · analytics communication</Caption>
     </>
   );
 }

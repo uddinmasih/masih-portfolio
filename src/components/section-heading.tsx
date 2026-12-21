@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MarginMark } from "@/components/margin-mark";
 
 type SectionHeadingProps = {
   index: string;
@@ -13,9 +14,9 @@ export function SectionHeading({ index, kicker, title, description, id }: Sectio
     <div className={`section-heading${description ? " section-heading--split" : ""}`}>
       <div className="section-heading__main">
         <p className="eyebrow">
+          <MarginMark className="eyebrow__mark" />
           <span className="eyebrow__index">{index}</span>
-          <span className="eyebrow__line" aria-hidden="true" />
-          {kicker}
+          <span className="eyebrow__kicker">{kicker}</span>
         </p>
         <h2 id={id}>{title}</h2>
       </div>

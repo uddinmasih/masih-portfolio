@@ -48,7 +48,7 @@ export function Skills() {
           id="skills-title"
           title={
             <>
-              A toolkit for building <span className="text-muted">intelligent products.</span>
+              Skills, <span className="text-muted">labelled honestly.</span>
             </>
           }
           description="Working knowledge, honestly labelled. Skills I use confidently are shown separately from tools I'm familiar with or still learning."

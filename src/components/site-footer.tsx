@@ -79,9 +79,7 @@ export function SiteFooter() {
 
         <div className="site-footer__bottom">
           <p>© {year} Masih Uddin. All rights reserved.</p>
-          <p className="site-footer__built">
-            Designed &amp; built with <span aria-hidden="true">◆</span> Next.js, React &amp; TypeScript
-          </p>
+          <p className="site-footer__built">Designed &amp; built with Next.js, React &amp; TypeScript</p>
           <Link href="/#home" className="site-footer__top-link">
             Back to top <ArrowUp size={14} aria-hidden="true" />
           </Link>

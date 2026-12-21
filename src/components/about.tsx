@@ -1,6 +1,7 @@
-import { BrainCircuit, Code2, Quote, Wand2 } from "lucide-react";
+import { BrainCircuit, Code2, FlaskConical } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { MarginMark } from "@/components/margin-mark";
 import { siteConfig } from "@/content/profile";
 
 const quickFacts = [
@@ -24,7 +25,7 @@ const currently = [
     text: "Learning how structured feedback and quality review shape better models.",
   },
   {
-    icon: Wand2,
+    icon: FlaskConical,
     title: "Experimenting with AI-assisted workflows",
     text: "Using modern tools to prototype faster, without skipping understanding.",
   },
@@ -40,7 +41,7 @@ export function About() {
           id="about-title"
           title={
             <>
-              Curious mind. <span className="text-muted">Builder&apos;s journey.</span>
+              Software, AI, and <span className="text-muted">learning in the open.</span>
             </>
           }
           description="An authentic snapshot of where I am, what I'm learning, and how I approach technology."
@@ -72,9 +73,9 @@ export function About() {
             </p>
 
             <blockquote className="about__quote">
-              <Quote size={22} className="about__quote-icon" aria-hidden="true" />
+              <MarginMark size={15} className="about__quote-mark" />
               <p>{siteConfig.tagline}</p>
-              <footer>The way I try to work, every day.</footer>
+              <footer>The way I try to work, every day</footer>
             </blockquote>
           </Reveal>
 
@@ -83,7 +84,7 @@ export function About() {
               <div className="facts-card">
                 <div className="facts-card__head">
                   <span className="mono-label">Quick facts</span>
-                  <span className="facts-card__id">ID / 001</span>
+                  <span className="facts-card__id">Ref. 001</span>
                 </div>
                 <dl className="facts-card__list">
                   {quickFacts.map((fact) => (
